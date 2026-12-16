@@ -1,0 +1,2514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#059669">
+
+<!-- Production Security Headers -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+
+<!-- Local SEO & Social Share Metadata -->
+<title>VoltCare — Doorstep EV Diagnostics & Servicing in India</title>
+<meta name="description" content="At-home maintenance, brake & tyre service, and BMS health checks for electric scooters, bikes, and cars. Upfront quote approval and verified EV technicians.">
+<meta property="og:title" content="VoltCare — Doorstep EV Diagnostics & Servicing">
+<meta property="og:description" content="Scheduled home visits for 2W and 4W electric vehicles. Transparent inspection checklist and zero workshop queues.">
+<meta property="og:type" content="website">
+
+<!-- LocalBusiness Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "VoltCare EV Mobility Services",
+  "description": "Doorstep periodic maintenance and electronic diagnostics for electric two-wheelers and electric cars.",
+  "areaServed": "India",
+  "serviceType": "Electric Vehicle Doorstep Maintenance"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #0F172A;
+  --slate: #334155;
+  --muted: #475569;
+  --subtle: #64748B;
+  --green: #059669;
+  --green-dark: #047857;
+  --mint: #ECFDF5;
+  --mint-border: #A7F3D0;
+  --orange: #F97316;
+  --orange-dark: #EA580C;
+  --amber-bg: #FFF7ED;
+  --paper: #F8FAFC;
+  --white: #FFFFFF;
+  --line: #E2E8F0;
+  --line-strong: #CBD5E1;
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 18px 42px rgba(15, 23, 42, 0.08);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15.5px/1.6 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .brand {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: min(1140px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* Purposeful Subtle Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Operational Status Topbar */
+.topbar {
+  background: var(--ink);
+  color: #CBD5E1;
+  font-size: 12.5px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.topbar .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.topbar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+/* Sticky Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--green);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+}
+
+.brand span span {
+  color: var(--green);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nav-links a {
+  transition: color 0.18s ease;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--white);
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.2);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.btn-accent {
+  background: var(--orange);
+  color: var(--white);
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.22);
+}
+
+.btn-accent:hover:not(:disabled) {
+  background: var(--orange-dark);
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--paper);
+}
+
+.btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: #FECACA;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #FEE2E2;
+}
+
+.badge-count {
+  background: var(--orange);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  display: none;
+}
+
+.badge-count.visible {
+  display: inline-block;
+}
+
+/* Mobile Menu Toggle & Drawer */
+.menu-btn {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  place-items: center;
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: none;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 20px 22px;
+}
+
+.mobile-drawer.open {
+  display: block;
+}
+
+.mobile-drawer nav {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.mobile-drawer nav a {
+  padding: 11px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mobile-drawer nav a:hover {
+  background: var(--paper);
+}
+
+.mobile-drawer-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Hero Section */
+.hero {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  padding: 56px 0 64px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--mint);
+  border: 1px solid var(--mint-border);
+  color: var(--green-dark);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.1;
+  margin: 18px 0 16px;
+  color: var(--ink);
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero-lead {
+  color: var(--muted);
+  font-size: 16.5px;
+  max-width: 500px;
+  margin: 0 0 26px;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.hero-guarantees {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.guarantee-item strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.guarantee-item span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--subtle);
+  margin-top: 2px;
+}
+
+/* Precision EV Health & BMS Telemetry Check Card (Replaces generic car clipart) */
+.telemetry-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.telemetry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.telemetry-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.telemetry-label span {
+  color: var(--green);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  background: var(--mint);
+  border: 1px solid var(--mint-border);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* Sliding Segmented Control */
+.segmented-control {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 3px;
+}
+
+.seg-indicator {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  background: var(--ink);
+  border-radius: 7px;
+  transition: transform 0.25s var(--ease);
+}
+
+.segmented-control[data-active="4w"] .seg-indicator {
+  transform: translateX(100%);
+}
+
+.seg-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.seg-btn.active {
+  color: var(--white);
+}
+
+/* Architectural High-Voltage Cell & Powertrain Schematic */
+.schematic-viewport {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.schematic-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--subtle);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.schematic-meta strong {
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cell-bars-wrap {
+  margin-top: 12px;
+}
+
+.cell-bars-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.cell-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+
+.cell-unit {
+  height: 22px;
+  border-radius: 4px;
+  background: var(--mint);
+  border: 1px solid var(--mint-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.cell-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--green);
+  transition: height 0.35s var(--ease);
+}
+
+.telemetry-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.metric-tile {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 12px;
+}
+
+.metric-tile small {
+  display: block;
+  font-size: 11px;
+  color: var(--subtle);
+  font-weight: 600;
+}
+
+.metric-tile strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.metric-tile strong.emerald {
+  color: var(--green);
+}
+
+.metric-tile strong.tangerine {
+  color: var(--orange);
+}
+
+.telemetry-checklist {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  font-size: 12.5px;
+  color: var(--slate);
+}
+
+.telemetry-checklist div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.check-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+/* Operational Standards Bar */
+.standards-bar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+}
+
+.standards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.standard-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.standard-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.standard-item strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.standard-item span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Sections */
+.section {
+  padding: 76px 0;
+}
+
+.section-white {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head {
+  max-width: 620px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.section-head h2 {
+  font-size: clamp(26px, 3.6vw, 36px);
+  line-height: 1.18;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+/* Interactive Service & Inspection Scope Selector */
+.scope-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.scope-tab {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s var(--ease);
+}
+
+.scope-tab:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.scope-tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.scope-panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.scope-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.scope-title-row h3 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.duration-pill {
+  background: var(--mint);
+  border: 1px solid var(--mint-border);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.scope-desc {
+  color: var(--muted);
+  margin: 0 0 20px;
+  font-size: 14.5px;
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--slate);
+}
+
+.check-row svg {
+  color: var(--green);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.quote-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.quote-box-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.quote-price {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 6px 0 4px;
+}
+
+.quote-price span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.quote-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+
+.quote-bullets {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-bottom: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--slate);
+}
+
+/* 3-Step Process */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.step-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.step-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.step-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green-dark);
+  background: var(--mint);
+  border: 1px solid var(--mint-border);
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.step-card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Booking Section */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.booking-info {
+  position: sticky;
+  top: 96px;
+}
+
+.booking-info h2 {
+  font-size: clamp(26px, 3.4vw, 34px);
+  margin: 8px 0 12px;
+}
+
+.booking-info > p {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.ops-list {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ops-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.ops-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ops-item strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.ops-item span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.support-box {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.support-box strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.support-box p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 14px;
+}
+
+.booking-form {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.booking-form h3 {
+  margin: 0 0 4px;
+  font-size: 21px;
+}
+
+.booking-form > p {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 11px 13px;
+  color: var(--ink);
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  background: var(--white);
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+  outline: none;
+}
+
+.field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+/* Anti-Spam Honeypot */
+.hp-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 18px 0 20px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.consent-row input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+  flex-shrink: 0;
+}
+
+.inline-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--green-dark);
+  text-decoration: underline;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-alert {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  background: var(--mint);
+  border: 1px solid var(--mint-border);
+  color: var(--green-dark);
+}
+
+.form-alert.error {
+  background: var(--danger-bg);
+  border-color: #FECACA;
+  color: var(--danger);
+}
+
+.form-alert.show {
+  display: block;
+}
+
+/* Smooth FAQ Accordion */
+.faq-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.faq-item.open {
+  background: var(--white);
+  border-color: var(--mint-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.faq-trigger {
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 18px 20px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.faq-chevron {
+  transition: transform 0.25s var(--ease);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--green);
+}
+
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s var(--ease);
+}
+
+.faq-item.open .faq-body {
+  grid-template-rows: 1fr;
+}
+
+.faq-inner {
+  overflow: hidden;
+}
+
+.faq-inner p {
+  margin: 0;
+  padding: 0 20px 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Footer */
+.footer {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  padding: 52px 0 28px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 36px;
+}
+
+.footer h4 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.footer-list {
+  display: grid;
+  gap: 9px;
+  justify-items: start;
+}
+
+.footer-list a,
+.footer-list button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+}
+
+.footer-list a:hover,
+.footer-list button:hover {
+  color: var(--green);
+}
+
+.footer-bottom {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--subtle);
+}
+
+.dpdp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+.disclaimer-text {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--subtle);
+  line-height: 1.55;
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(4px);
+  display: none;
+  place-items: center;
+  padding: 18px;
+}
+
+.modal-overlay.open {
+  display: grid;
+}
+
+.modal-box {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 88svh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ref-banner {
+  background: var(--mint);
+  border: 1px solid var(--mint-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 12px 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.ref-banner strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  color: var(--green-dark);
+}
+
+.saved-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.saved-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.saved-ref {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green-dark);
+  background: var(--mint);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.delete-single-btn {
+  background: none;
+  border: 0;
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.delete-single-btn:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 920px) {
+  .nav-links {
+    display: none;
+  }
+  .menu-btn {
+    display: grid;
+  }
+  .hero-grid,
+  .scope-panel,
+  .booking-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .booking-info {
+    position: static;
+  }
+  .standards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    width: min(100% - 28px, 1140px);
+  }
+  .nav-actions .btn-primary {
+    display: none;
+  }
+  .hero {
+    padding: 38px 0 46px;
+  }
+  .hero-guarantees {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .telemetry-checklist,
+  .checklist-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .field.full {
+    grid-column: auto;
+  }
+  .standards-grid {
+    grid-template-columns: 1fr;
+  }
+  .scope-panel,
+  .booking-form {
+    padding: 22px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid > div:first-child {
+    grid-column: auto;
+  }
+  .mobile-drawer-btns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Operational Topbar -->
+<div class="topbar">
+  <div class="wrap">
+    <span class="topbar-item">
+      <i class="live-indicator" aria-hidden="true"></i>
+      Doorstep EV Maintenance &amp; Diagnostics · 9:00 AM – 6:00 PM
+    </span>
+    <span>Electric Scooters, Bikes &amp; Cars · India</span>
+  </div>
+</div>
+
+<!-- Sticky Navigation -->
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="VoltCare Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </span>
+      <span>volt<span>care</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="#inspection-scope">Inspection Scope</a>
+      <a href="#process">How It Works</a>
+      <a href="#booking">Book a Visit</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="btn btn-outline" id="openRequestsBtn" aria-label="Manage saved demo booking requests">
+        <span>My Requests</span>
+        <span class="badge-count" id="savedBadge">0</span>
+      </button>
+      <a class="btn btn-primary" href="#booking">Book Doorstep Visit</a>
+      <button type="button" class="menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <nav aria-label="Mobile Navigation">
+      <a href="#inspection-scope" class="drawer-link">Inspection Scope</a>
+      <a href="#process" class="drawer-link">How It Works</a>
+      <a href="#booking" class="drawer-link">Book a Visit</a>
+      <a href="#faq" class="drawer-link">FAQs</a>
+    </nav>
+    <div class="mobile-drawer-btns">
+      <a class="btn btn-primary drawer-link" href="#booking">Book Doorstep Visit</a>
+      <a class="btn btn-outline" href="https://wa.me/919876543210?text=Hi%20VoltCare%2C%20I%20would%20like%20to%20book%20an%20EV%20doorstep%20inspection" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">EV-Only Doorstep Service Operations</div>
+        <h1>Skip the workshop queue. <span>We service your EV at home.</span></h1>
+        <p class="hero-lead">Trained electric vehicle technicians come to your parking spot with portable diagnostic tools for brake service, electrical checks, and battery health scans.</p>
+
+        <div class="hero-cta-group">
+          <a class="btn btn-primary" href="#booking">Schedule Doorstep Visit</a>
+          <a class="btn btn-outline" href="#inspection-scope">View Inspection Checklist</a>
+        </div>
+
+        <div class="hero-guarantees">
+          <div class="guarantee-item">
+            <strong>Verified ID Entry</strong>
+            <span>Technician badge shared before arrival</span>
+          </div>
+          <div class="guarantee-item">
+            <strong>30-Day Warranty</strong>
+            <span>On workmanship &amp; replaced spares</span>
+          </div>
+          <div class="guarantee-item">
+            <strong>Pre-Work Approval</strong>
+            <span>No repair starts without your quote OK</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-Precision EV Health & BMS Telemetry Check Card (Zero Cartoons/Clipart) -->
+      <div class="telemetry-card reveal" aria-label="Interactive EV Health and BMS Telemetry Check Card">
+        <div class="telemetry-top">
+          <div class="telemetry-label">
+            EV Health &amp; BMS Check
+            <span id="telemetryProtocol">OBD-II / CAN</span>
+          </div>
+
+          <div class="segmented-control" id="telemetrySwitch" data-active="2w" role="tablist" aria-label="Switch vehicle telemetry scope">
+            <span class="seg-indicator" aria-hidden="true"></span>
+            <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-target="2w">Scooter / Bike (2W)</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-target="4w">Electric Car (4W)</button>
+          </div>
+        </div>
+
+        <!-- Architectural High-Voltage Cell & Powertrain Schematic -->
+        <div class="schematic-viewport">
+          <div class="schematic-meta">
+            <span>Architecture: <strong id="archLabel">48V–72V Traction Pack</strong></span>
+            <span>Est. Check: <strong id="archTime">45–60 Mins</strong></span>
+          </div>
+
+          <svg width="100%" height="96" viewBox="0 0 380 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="High voltage battery module and powertrain schematic">
+            <!-- Technical Grid Lines -->
+            <line x1="10" y1="48" x2="370" y2="48" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="190" y1="8" x2="190" y2="88" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- Charging Input Node -->
+            <rect x="12" y="30" width="64" height="36" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="44" y="46" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="700" font-family="Inter, sans-serif">PORT</text>
+            <text x="44" y="57" text-anchor="middle" fill="#059669" font-size="8" font-weight="700" font-family="monospace">OK</text>
+
+            <!-- Busbar Connector -->
+            <line x1="76" y1="48" x2="112" y2="48" stroke="#059669" stroke-width="2"/>
+            <circle cx="94" cy="48" r="3" fill="#059669"/>
+
+            <!-- Central HV Battery & BMS Matrix -->
+            <rect x="112" y="18" width="156" height="60" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+            <rect x="122" y="27" width="30" height="42" rx="4" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+            <rect x="157" y="27" width="30" height="42" rx="4" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+            <rect x="192" y="27" width="30" height="42" rx="4" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+            <rect x="227" y="27" width="30" height="42" rx="4" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+            <text x="190" y="12" text-anchor="middle" fill="#0F172A" font-size="8.5" font-weight="700" font-family="monospace">BMS CELL BALANCE MATRIX</text>
+
+            <!-- Drive Output Busbar -->
+            <line x1="268" y1="48" x2="304" y2="48" stroke="#F97316" stroke-width="2"/>
+            <circle cx="286" cy="48" r="3" fill="#F97316"/>
+
+            <!-- Motor / Inverter Node -->
+            <rect x="304" y="30" width="64" height="36" rx="7" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+            <text x="336" y="46" text-anchor="middle" fill="#0F172A" font-size="8.5" font-weight="700" font-family="Inter, sans-serif">DRIVE</text>
+            <text x="336" y="57" text-anchor="middle" fill="#EA580C" font-size="8" font-weight="700" font-family="monospace">CHECKED</text>
+          </svg>
+
+          <!-- Cell Voltage Balance Bars -->
+          <div class="cell-bars-wrap">
+            <div class="cell-bars-header">
+              <span>Cell Group Delta Inspection</span>
+              <span id="cellDeltaText" style="color:var(--green-dark)">Variance &lt; 15 mV (Nominal)</span>
+            </div>
+            <div class="cell-grid" id="cellGrid" aria-hidden="true">
+              <div class="cell-unit"><div class="cell-fill" style="height:88%"></div></div>
+              <div class="cell-unit"><div class="cell-fill" style="height:90%"></div></div>
+              <div class="cell-unit"><div class="cell-fill" style="height:87%"></div></div>
+              <div class="cell-unit"><div class="cell-fill" style="height:89%"></div></div>
+              <div class="cell-unit"><div class="cell-fill" style="height:91%"></div></div>
+              <div class="cell-unit"><div class="cell-fill" style="height:88%"></div></div>
+              <div class="cell-unit"><div class="cell-fill" style="height:90%"></div></div>
+              <div class="cell-unit"><div class="cell-fill" style="height:89%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="telemetry-metrics">
+          <div class="metric-tile">
+            <small>Primary Focus</small>
+            <strong class="emerald" id="metricFocus">Brakes &amp; Hub</strong>
+          </div>
+          <div class="metric-tile">
+            <small>Thermal Scan</small>
+            <strong id="metricThermal">Connector &amp; BMS</strong>
+          </div>
+          <div class="metric-tile">
+            <small>Service Location</small>
+            <strong class="tangerine" id="metricLocation">Home Parking</strong>
+          </div>
+        </div>
+
+        <div class="telemetry-checklist" id="telemetryChecklist">
+          <div><span class="check-dot"></span><span>Brake pad &amp; disc wear</span></div>
+          <div><span class="check-dot"></span><span>Charging port &amp; harness</span></div>
+          <div><span class="check-dot"></span><span>Error code &amp; BMS log</span></div>
+          <div><span class="check-dot"></span><span>Tyre pressure &amp; bearings</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grounded Operational Standards Strip -->
+  <div class="standards-bar">
+    <div class="wrap standards-grid">
+      <div class="standard-item">
+        <div class="standard-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <strong>Insulated EV Toolkits</strong>
+          <span>IEC-rated VDE tools for high-voltage safety</span>
+        </div>
+      </div>
+      <div class="standard-item">
+        <div class="standard-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <strong>90-Minute Arrival Window</strong>
+          <span>Live coordinator updates before dispatch</span>
+        </div>
+      </div>
+      <div class="standard-item">
+        <div class="standard-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div>
+          <strong>Digital Health Report</strong>
+          <span>Itemised brake, tyre &amp; battery summary</span>
+        </div>
+      </div>
+      <div class="standard-item">
+        <div class="standard-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <strong>Zero Hidden Charges</strong>
+          <span>Spares billed only after written approval</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive 2W vs 4W Inspection Scope Selector -->
+  <section class="section" id="inspection-scope">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Service &amp; Inspection Scope</span>
+        <h2>Select your EV category</h2>
+        <p>Compare exact doorstep checks, visit duration, and indicative inspection charges. Final estimates are confirmed before any work begins.</p>
+      </div>
+
+      <div class="scope-tabs reveal" role="tablist" aria-label="Vehicle category service details">
+        <button type="button" class="scope-tab active" role="tab" aria-selected="true" data-category="scooter">Electric Scooter</button>
+        <button type="button" class="scope-tab" role="tab" aria-selected="false" data-category="bike">Electric Bike</button>
+        <button type="button" class="scope-tab" role="tab" aria-selected="false" data-category="car">Electric Car</button>
+      </div>
+
+      <div class="scope-panel reveal" id="scopePanel">
+        <div>
+          <div class="scope-title-row">
+            <h3 id="scopeHeading">Electric Scooter Periodic &amp; Diagnostic Check</h3>
+            <span class="duration-pill" id="scopeDuration">45–60 Mins at Doorstep</span>
+          </div>
+          <p class="scope-desc" id="scopeSummary">Built for daily commuter scooters (Ather, Ola, TVS iQube, Bajaj Chetak, Vida). Covers mechanical wear items and electrical health without visiting a service center.</p>
+
+          <div class="checklist-grid" id="scopeChecklist">
+            <div class="check-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Front &amp; rear brake pad thickness &amp; caliper clean</span>
+            </div>
+            <div class="check-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Belt / hub drive tension &amp; wheel bearing play</span>
+            </div>
+            <div class="check-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Charging port pins, flap sensor &amp; earthing test</span>
+            </div>
+            <div class="check-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Throttle response, switchgear &amp; firmware fault log</span>
+            </div>
+            <div class="check-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Steering cone-set &amp; suspension seal inspection</span>
+            </div>
+            <div class="check-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Tyre tread depth &amp; nitrogen/air calibration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <div class="quote-box-label">Indicative Doorstep Inspection</div>
+          <div class="quote-price" id="scopePrice">₹499 <span>(Demo base rate)</span></div>
+          <p class="quote-note" id="scopePriceNote">Includes doorstep visit + 18-point inspection report. Adjusted if you approve spare replacement during the same visit.</p>
+          <div class="quote-bullets">
+            <div>• Configurable demo pricing — confirmed on call</div>
+            <div>• 30-day workmanship warranty on fitted parts</div>
+            <div>• No high-voltage battery pack disassembly at home</div>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%" id="bookSelectedCategoryBtn">Book Electric Scooter Visit</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section section-white" id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">How Operations Work</span>
+        <h2>Three clear steps from request to sign-off</h2>
+        <p>We keep scheduling straightforward—no automated bots making false promises, just real service coordination.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card reveal">
+          <span class="step-tag">01 · Request</span>
+          <h3>Log vehicle &amp; preferred slot</h3>
+          <p>Share your EV model, locality PIN code, and any specific symptom like brake squeal, range drop, or charging interruption.</p>
+        </article>
+        <article class="step-card reveal">
+          <span class="step-tag">02 · Verify</span>
+          <h3>Coordinator call &amp; technician ID</h3>
+          <p>Our service desk confirms parts availability, shares an indicative estimate, and sends your assigned technician's verified ID before arrival.</p>
+        </article>
+        <article class="step-card reveal">
+          <span class="step-tag">03 · Inspect &amp; Approve</span>
+          <h3>Doorstep check &amp; digital report</h3>
+          <p>The technician inspects your EV at your parking spot. Any spare replacement happens only after your explicit approval on the spot.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section class="section" id="booking">
+    <div class="wrap booking-layout">
+      <div class="booking-info reveal">
+        <span class="kicker">Schedule a Visit</span>
+        <h2>Book your doorstep EV service</h2>
+        <p>Submit your details below to generate a Booking Reference ID. In this prototype, records are stored locally in your browser with automatic 90-day expiry.</p>
+
+        <div class="ops-list">
+          <div class="ops-item">
+            <div class="ops-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <strong>Parking Spot Requirement</strong>
+              <span>Requires basic residential parking access and ~5 ft workspace around the vehicle.</span>
+            </div>
+          </div>
+
+          <div class="ops-item">
+            <div class="ops-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <strong>Same-Day &amp; Weekend Slots</strong>
+              <span>Morning, afternoon, and evening windows available across active PIN codes.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="support-box">
+          <strong>Need to check PIN code availability first?</strong>
+          <p>Reach our service coordinator directly on WhatsApp before booking a slot.</p>
+          <a class="btn btn-outline" style="width:100%" href="https://wa.me/919876543210?text=Hi%20VoltCare%2C%20please%20confirm%20doorstep%20EV%20service%20availability%20for%20my%20PIN%20code" target="_blank" rel="noopener noreferrer">
+            Ask on WhatsApp (Demo Link)
+          </a>
+        </div>
+      </div>
+
+      <form class="booking-form reveal" id="bookingForm" novalidate>
+        <h3>Doorstep Service Request</h3>
+        <p>All fields marked with * are mandatory.</p>
+
+        <!-- Honeypot Anti-Spam Trap -->
+        <div class="hp-trap" aria-hidden="true">
+          <label for="company_fax">Leave empty</label>
+          <input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName">Full Name *</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="80" required placeholder="e.g. Rohan Kulkarni">
+          </div>
+
+          <div class="field">
+            <label for="mobileNumber">Mobile Number (+91) *</label>
+            <input id="mobileNumber" name="mobileNumber" type="tel" inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit mobile number">
+          </div>
+
+          <div class="field">
+            <label for="vehicleCategory">Vehicle Category *</label>
+            <select id="vehicleCategory" name="vehicleCategory" required>
+              <option value="">Choose EV type</option>
+              <option value="Electric Scooter">Electric Scooter</option>
+              <option value="Electric Bike">Electric Bike</option>
+              <option value="Electric Car">Electric Car</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="brandModel">Brand &amp; Model *</label>
+            <input id="brandModel" name="brandModel" type="text" maxlength="80" required placeholder="e.g. Ather 450X, Ola S1 Pro, Nexon EV">
+          </div>
+
+          <div class="field">
+            <label for="preferredDate">Preferred Date *</label>
+            <input id="preferredDate" name="preferredDate" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="timeSlot">Time Slot *</label>
+            <select id="timeSlot" name="timeSlot" required>
+              <option value="">Select window</option>
+              <option value="09:00 AM – 12:00 PM">09:00 AM – 12:00 PM</option>
+              <option value="12:00 PM – 03:00 PM">12:00 PM – 03:00 PM</option>
+              <option value="03:00 PM – 06:00 PM">03:00 PM – 06:00 PM</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="serviceAddress">Service Area &amp; PIN Code *</label>
+            <input id="serviceAddress" name="serviceAddress" type="text" autocomplete="street-address" maxlength="180" required placeholder="Society / Street, Locality, City, 6-digit PIN">
+          </div>
+
+          <div class="field full">
+            <label for="issueNotes">Issue Notes or Service Request (Optional)</label>
+            <textarea id="issueNotes" name="issueNotes" maxlength="500" placeholder="Describe brake noise, warning light, periodic checkup, or charging concern"></textarea>
+          </div>
+        </div>
+
+        <!-- Explicit DPDP Act Consent -->
+        <label class="consent-row" for="dpdpConsent">
+          <input type="checkbox" id="dpdpConsent" name="dpdpConsent" required>
+          <span>I agree to VoltCare using my contact and vehicle details solely to coordinate this doorstep service request (automatically purged after 90 days). View <button type="button" class="inline-link" data-open-legal="privacy">Privacy Notice</button>. *</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:13px 20px;" id="submitBookingBtn">Confirm Service Request</button>
+        <div class="form-alert" id="formFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section section-white" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Frequently Asked Questions</span>
+        <h2>Practical answers before you book</h2>
+      </div>
+
+      <div class="faq-wrap reveal" id="faqAccordion">
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Which electric vehicles do you support at home?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner">
+              <p>We support popular electric scooters (Ather, Ola Electric, TVS iQube, Bajaj Chetak, Vida), electric motorcycles (Revolt, Tork, Ultraviolette), and passenger electric cars (Tata Nexon EV, Tiago EV, Punch EV, MG ZS EV) for non-invasive doorstep maintenance and diagnostics.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Will servicing with VoltCare void my OEM battery warranty?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner">
+              <p>No. Our doorstep technicians never break manufacturer tamper seals on high-voltage battery packs or motor controllers. We perform safe mechanical wear checks, brake/tyre maintenance, 12V auxiliary checks, and non-intrusive diagnostic scans.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>What if my EV needs a major repair that cannot be done at home?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner">
+              <p>If our diagnostic check detects an internal cell fault or a component covered under OEM warranty, we document the error codes in your digital report and guide you on escalating it directly to your authorised brand service center.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How can I delete my saved booking details?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner">
+              <p>Click "My Requests" in the top navigation bar at any time to view your saved bookings on this browser and delete individual entries or erase all stored data in a single click.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer with DPDP Legal & Grievance Officer Placeholders -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span>volt<span>care</span></span>
+        </a>
+        <p style="margin:12px 0 0;font-size:13.5px;color:var(--muted);max-width:340px;">
+          Dedicated doorstep maintenance and electronic diagnostics for 2W and 4W electric vehicles in India.
+        </p>
+      </div>
+
+      <div>
+        <h4>Navigation</h4>
+        <div class="footer-list">
+          <a href="#inspection-scope">Inspection Scope</a>
+          <a href="#process">How It Works</a>
+          <a href="#booking">Book Doorstep Visit</a>
+          <a href="#faq">FAQs</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Compliance &amp; Privacy</h4>
+        <div class="footer-list">
+          <button type="button" data-open-legal="privacy">Privacy Notice (DPDP Act)</button>
+          <button type="button" data-open-legal="terms">Terms of Service</button>
+          <button type="button" data-open-legal="disclaimer">Demo &amp; Data Disclaimer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> VoltCare EV Mobility Services · Prototype</span>
+      <span class="dpdp-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        CSP Hardened · 90-Day Auto-Purge
+      </span>
+    </div>
+
+    <p class="disclaimer-text">
+      <strong>Prototype &amp; DPDP Act Notice:</strong> This web application is a frontend prototype. Submitted requests are saved only in your browser's local storage and auto-expire after 90 days. Placeholder contact numbers, demo base rates, and Grievance Officer details ([Grievance Officer Name], [Registered Office Address, Maharashtra, India], privacy@voltcare-demo.in) must be replaced with verified company records prior to commercial launch.
+    </p>
+  </div>
+</footer>
+
+<!-- Booking Confirmation Modal -->
+<div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="confirmModalTitle">Service Request Recorded</h3>
+      <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="Close confirmation dialog">✕</button>
+    </div>
+    <p style="margin:0;font-size:14px;color:var(--muted);" id="confirmModalDesc">Your doorstep service request has been saved locally in this browser.</p>
+
+    <div class="ref-banner">
+      <div>
+        <div style="font-size:11.5px;color:var(--green-dark);font-weight:600;">Booking Reference ID</div>
+        <strong id="generatedRefId">VC-2026-0000</strong>
+      </div>
+      <span style="font-size:12px;color:var(--green-dark);font-weight:600;">Saved · 90d Retention</span>
+    </div>
+
+    <div id="confirmDetailsBox" style="font-size:13.5px;color:var(--slate);line-height:1.6;margin-bottom:18px;"></div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" style="flex:1" data-close-modal="confirmModal">Done</button>
+      <button type="button" class="btn btn-outline" id="openDrawerFromConfirm">Manage Requests</button>
+    </div>
+  </div>
+</div>
+
+<!-- Manage My Demo Requests (DPDP Right to Erasure) Modal -->
+<div class="modal-overlay" id="manageModal" role="dialog" aria-modal="true" aria-labelledby="manageModalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="manageModalTitle">Manage My Demo Requests</h3>
+      <button type="button" class="modal-close" data-close-modal="manageModal" aria-label="Close requests dialog">✕</button>
+    </div>
+    <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);">Exercise your DPDP Right to Erasure: inspect or permanently delete booking records saved on this device.</p>
+
+    <div id="savedRequestsList"></div>
+
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-danger" id="eraseAllBtn">Delete All Saved Data</button>
+      <button type="button" class="btn btn-outline" data-close-modal="manageModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Legal Policy Modal -->
+<div class="modal-overlay" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="legalModalTitle">Privacy Notice</h3>
+      <button type="button" class="modal-close" data-close-modal="legalModal" aria-label="Close legal dialog">✕</button>
+    </div>
+    <div id="legalModalContent" style="font-size:13.5px;color:var(--muted);line-height:1.6;"></div>
+    <button type="button" class="btn btn-primary" style="width:100%;margin-top:16px;" data-close-modal="legalModal">Close</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+(() => {
+  const STORAGE_KEY = "voltcare_bookings_2026";
+  const RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
+  const MAX_SESSION_SUBMITS = 6;
+  let sessionSubmits = 0;
+
+  // 1. Set Current Year & Minimum Booking Date (Today)
+  const yearEl = document.getElementById("currentYear");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  const dateInput = document.getElementById("preferredDate");
+  const now = new Date();
+  const todayISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  if (dateInput) dateInput.min = todayISO;
+
+  // 2. XSS Input Sanitization Helper
+  const sanitize = (str) => String(str ?? "").replace(/[<>"'`]/g, "").trim();
+
+  // 3. Storage Helpers with 90-Day Automatic Expiry Purge
+  const loadRequests = () => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!Array.isArray(parsed)) return [];
+      const currentTs = Date.now();
+      const valid = parsed.filter((entry) => {
+        if (!entry || !entry.createdAt) return false;
+        const elapsed = currentTs - new Date(entry.createdAt).getTime();
+        return elapsed >= 0 && elapsed <= RETENTION_MS;
+      });
+      if (valid.length !== parsed.length) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(valid));
+      }
+      return valid;
+    } catch (_) {
+      return [];
+    }
+  };
+
+  const persistRequests = (records) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    refreshBadge();
+  };
+
+  const refreshBadge = () => {
+    const badge = document.getElementById("savedBadge");
+    if (!badge) return;
+    const count = loadRequests().length;
+    badge.textContent = String(count);
+    badge.classList.toggle("visible", count > 0);
+  };
+
+  refreshBadge();
+
+  // 4. Purposeful IntersectionObserver Fade-Up Reveal
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("in-view"));
+  }
+
+  // 5. Mobile Navigation Drawer
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener("click", () => {
+      const open = mobileDrawer.classList.toggle("open");
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll(".drawer-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileDrawer.classList.remove("open");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // 6. Hero Interactive EV Health & BMS Telemetry Switcher (2W vs 4W)
+  const telemetryData = {
+    "2w": {
+      protocol: "OBD-II / CAN",
+      arch: "48V–72V Traction Pack",
+      time: "45–60 Mins",
+      delta: "Variance < 15 mV (Nominal)",
+      cells: [88, 90, 87, 89, 91, 88, 90, 89],
+      focus: "Brakes & Hub",
+      thermal: "Connector & BMS",
+      location: "Home Parking",
+      checks: [
+        "Brake pad & disc wear",
+        "Charging port & harness",
+        "Error code & BMS log",
+        "Tyre pressure & bearings"
+      ]
+    },
+    "4w": {
+      protocol: "J1939 / HV-OBD",
+      arch: "320V–400V Liquid-Cooled",
+      time: "60–75 Mins",
+      delta: "Variance < 10 mV (Balanced)",
+      cells: [94, 93, 95, 94, 93, 94, 95, 94],
+      focus: "12V Aux & Coolant",
+      thermal: "OBC & Cell Temp",
+      location: "Society Bay",
+      checks: [
+        "12V auxiliary battery CCA",
+        "Brake fluid & pad thickness",
+        "HV isolation & DTC scan",
+        "Cabin filter & wiper check"
+      ]
+    }
+  };
+
+  const telemetrySwitch = document.getElementById("telemetrySwitch");
+  if (telemetrySwitch) {
+    telemetrySwitch.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-target");
+        const cfg = telemetryData[target];
+        if (!cfg) return;
+
+        telemetrySwitch.setAttribute("data-active", target);
+        telemetrySwitch.querySelectorAll(".seg-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+
+        document.getElementById("telemetryProtocol").textContent = cfg.protocol;
+        document.getElementById("archLabel").textContent = cfg.arch;
+        document.getElementById("archTime").textContent = cfg.time;
+        document.getElementById("cellDeltaText").textContent = cfg.delta;
+        document.getElementById("metricFocus").textContent = cfg.focus;
+        document.getElementById("metricThermal").textContent = cfg.thermal;
+        document.getElementById("metricLocation").textContent = cfg.location;
+
+        const fills = document.querySelectorAll("#cellGrid .cell-fill");
+        cfg.cells.forEach((val, idx) => {
+          if (fills[idx]) fills[idx].style.height = val + "%";
+        });
+
+        document.getElementById("telemetryChecklist").innerHTML = cfg.checks
+          .map((item) => `<div><span class="check-dot"></span><span>${item}</span></div>`)
+          .join("");
+      });
+    });
+  }
+
+  // 7. Interactive Service & Inspection Scope Selector
+  const categoryCatalog = {
+    scooter: {
+      vehicleValue: "Electric Scooter",
+      heading: "Electric Scooter Periodic & Diagnostic Check",
+      duration: "45–60 Mins at Doorstep",
+      summary: "Built for daily commuter scooters (Ather, Ola, TVS iQube, Bajaj Chetak, Vida). Covers mechanical wear items and electrical health without visiting a service center.",
+      price: "₹499",
+      priceNote: "Includes doorstep visit + 18-point inspection report. Adjusted if you approve spare replacement during the same visit.",
+      ctaLabel: "Book Electric Scooter Visit",
+      checks: [
+        "Front & rear brake pad thickness & caliper clean",
+        "Belt / hub drive tension & wheel bearing play",
+        "Charging port pins, flap sensor & earthing test",
+        "Throttle response, switchgear & firmware fault log",
+        "Steering cone-set & suspension seal inspection",
+        "Tyre tread depth & nitrogen/air calibration"
+      ]
+    },
+    bike: {
+      vehicleValue: "Electric Bike",
+      heading: "Electric Motorcycle Performance & Safety Service",
+      duration: "60 Mins at Doorstep",
+      summary: "Tailored for electric motorcycles (Revolt RV400, Tork Kratos, Ultraviolette F77). Focuses on high-torque drivetrain alignment, braking precision, and controller health.",
+      price: "₹699",
+      priceNote: "Includes doorstep visit + drivetrain & controller diagnostic scan. Spare parts billed separately only after approval.",
+      ctaLabel: "Book Electric Bike Visit",
+      checks: [
+        "Drive belt / chain tension, alignment & lubrication",
+        "Dual-disc brake bleeding check & pad wear scan",
+        "Controller & BMS fault code readout",
+        "Regenerative braking & ride-mode switch check",
+        "Fork seal, swingarm pivot & fastener torque check",
+        "Charging cable & onboard charger thermal check"
+      ]
+    },
+    car: {
+      vehicleValue: "Electric Car",
+      heading: "Electric Car At-Home Health & Preventive Check",
+      duration: "60–75 Mins at Doorstep",
+      summary: "Convenient home parking checkup for passenger EVs (Tata Nexon EV, Tiago EV, Punch EV, MG ZS EV). Targets the top causes of EV breakdowns like 12V battery failure.",
+      price: "₹999",
+      priceNote: "Includes doorstep visit + OBD-II EV health report. High-voltage pack internal repairs are referred to OEM workshops.",
+      ctaLabel: "Book Electric Car Visit",
+      checks: [
+        "12V auxiliary battery load test & charging voltage",
+        "OBD-II BMS cell balance & DTC error scan",
+        "Brake pad wear, rotor condition & brake fluid test",
+        "Battery coolant level & radiator louver inspection",
+        "Cabin AC filter check & wiper blade inspection",
+        "Tyre tread wear pattern & pressure calibration"
+      ]
+    }
+  };
+
+  let activeCategoryKey = "scooter";
+  const scopeTabs = document.querySelectorAll(".scope-tab");
+  const bookSelectedBtn = document.getElementById("bookSelectedCategoryBtn");
+
+  scopeTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const cat = tab.getAttribute("data-category");
+      const data = categoryCatalog[cat];
+      if (!data) return;
+
+      activeCategoryKey = cat;
+      scopeTabs.forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+
+      document.getElementById("scopeHeading").textContent = data.heading;
+      document.getElementById("scopeDuration").textContent = data.duration;
+      document.getElementById("scopeSummary").textContent = data.summary;
+      document.getElementById("scopePrice").innerHTML = `${data.price} <span>(Demo base rate)</span>`;
+      document.getElementById("scopePriceNote").textContent = data.priceNote;
+      bookSelectedBtn.textContent = data.ctaLabel;
+
+      document.getElementById("scopeChecklist").innerHTML = data.checks
+        .map((line) => `
+          <div class="check-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>${line}</span>
+          </div>
+        `)
+        .join("");
+    });
+  });
+
+  if (bookSelectedBtn) {
+    bookSelectedBtn.addEventListener("click", () => {
+      const selectedCat = categoryCatalog[activeCategoryKey];
+      const vehicleSelect = document.getElementById("vehicleCategory");
+      const bookingSection = document.getElementById("booking");
+      if (vehicleSelect && selectedCat) {
+        vehicleSelect.value = selectedCat.vehicleValue;
+      }
+      if (bookingSection) {
+        bookingSection.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  }
+
+  // 8. Smooth FAQ Accordion
+  document.querySelectorAll("#faqAccordion .faq-item").forEach((item) => {
+    const trigger = item.querySelector(".faq-trigger");
+    if (!trigger) return;
+    trigger.addEventListener("click", () => {
+      const isOpen = item.classList.toggle("open");
+      trigger.setAttribute("aria-expanded", String(isOpen));
+    });
+  });
+
+  // 9. Modal Controls
+  const openModal = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("open");
+  };
+
+  const closeModal = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+  };
+
+  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+  });
+
+  document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.remove("open");
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".modal-overlay.open").forEach((m) => m.classList.remove("open"));
+    }
+  });
+
+  // 10. Manage My Demo Requests Modal (Individual & Bulk Deletion)
+  const renderSavedRequests = () => {
+    const container = document.getElementById("savedRequestsList");
+    const eraseAllBtn = document.getElementById("eraseAllBtn");
+    const items = loadRequests();
+
+    if (!items.length) {
+      container.innerHTML = `<div class="saved-card"><strong style="font-size:14px;">No saved booking requests</strong><p style="margin:4px 0 0;font-size:13px;color:var(--muted);">Requests submitted via the booking form appear here with a unique Reference ID.</p></div>`;
+      if (eraseAllBtn) eraseAllBtn.style.display = "none";
+      return;
+    }
+
+    if (eraseAllBtn) eraseAllBtn.style.display = "inline-flex";
+    container.innerHTML = items.map((rec) => `
+      <div class="saved-card">
+        <div class="saved-card-head">
+          <span class="saved-ref">${sanitize(rec.refId)}</span>
+          <button type="button" class="delete-single-btn" data-delete-id="${sanitize(rec.refId)}">Delete</button>
+        </div>
+        <div style="font-size:13.5px;font-weight:700;color:var(--ink);">${sanitize(rec.vehicleCategory)} · ${sanitize(rec.brandModel)}</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">${sanitize(rec.preferredDate)} (${sanitize(rec.timeSlot)})</div>
+        <div style="font-size:12px;color:var(--subtle);margin-top:2px;">${sanitize(rec.fullName)} · ${sanitize(rec.mobileNumber)} · ${sanitize(rec.serviceAddress)}</div>
+      </div>
+    `).join("");
+
+    container.querySelectorAll("[data-delete-id]").forEach((delBtn) => {
+      delBtn.addEventListener("click", () => {
+        const targetId = delBtn.getAttribute("data-delete-id");
+        const updated = loadRequests().filter((r) => r.refId !== targetId);
+        persistRequests(updated);
+        renderSavedRequests();
+      });
+    });
+  };
+
+  document.getElementById("openRequestsBtn").addEventListener("click", () => {
+    renderSavedRequests();
+    openModal("manageModal");
+  });
+
+  document.getElementById("openDrawerFromConfirm").addEventListener("click", () => {
+    closeModal("confirmModal");
+    renderSavedRequests();
+    openModal("manageModal");
+  });
+
+  document.getElementById("eraseAllBtn").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEY);
+    refreshBadge();
+    renderSavedRequests();
+  });
+
+  // 11. Legal Modals (DPDP Act Privacy, Terms, Demo Disclaimer)
+  const legalDocs = {
+    privacy: {
+      title: "Privacy Notice (DPDP Act Compliance)",
+      body: `
+        <p><strong>1. Data Minimisation:</strong> VoltCare collects only your name, +91 mobile number, EV model, and service address necessary to coordinate a doorstep visit.</p>
+        <p><strong>2. Local Sandbox Storage &amp; 90-Day Retention:</strong> In this prototype, data is never transmitted to an external server. Records stay in your browser's localStorage and auto-purge after 90 days.</p>
+        <p><strong>3. Right to Erasure &amp; Grievance Contact:</strong> You can delete your records anytime via "My Requests". For production inquiries: Grievance Officer — [Officer Name], privacy@voltcare-demo.in.</p>
+      `
+    },
+    terms: {
+      title: "Terms of Service",
+      body: `
+        <p><strong>1. Quote Approval First:</strong> Every doorstep visit begins with a diagnostic check. Spare parts or additional labour are billed only after you approve the estimate.</p>
+        <p><strong>2. 30-Day Workmanship Warranty:</strong> Service labour and VoltCare-supplied replacement parts carry a 30-day warranty against fitting defects.</p>
+        <p><strong>3. Safety Boundaries:</strong> High-voltage traction battery packs are not opened at residential premises to preserve OEM warranty and safety.</p>
+      `
+    },
+    disclaimer: {
+      title: "Demo & Data Disclaimer",
+      body: `
+        <p>This interface demonstrates VoltCare's doorstep EV booking workflow. Base inspection prices (₹499 / ₹699 / ₹999) and WhatsApp contact links are configurable placeholders.</p>
+        <p>Do not submit sensitive financial or government ID numbers in this browser demo.</p>
+      `
+    }
+  };
+
+  document.querySelectorAll("[data-open-legal]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const key = trigger.getAttribute("data-open-legal");
+      const doc = legalDocs[key];
+      if (!doc) return;
+      document.getElementById("legalModalTitle").textContent = doc.title;
+      document.getElementById("legalModalContent").innerHTML = doc.body;
+      openModal("legalModal");
+    });
+  });
+
+  // 12. Booking Form Submission (Validation, Honeypot, Rate Limit, Double-Submit Lock)
+  const bookingForm = document.getElementById("bookingForm");
+  const submitBookingBtn = document.getElementById("submitBookingBtn");
+  const formFeedback = document.getElementById("formFeedback");
+
+  const showAlert = (text, isError = false) => {
+    formFeedback.textContent = text;
+    formFeedback.className = isError ? "form-alert error show" : "form-alert show";
+  };
+
+  bookingForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    formFeedback.className = "form-alert";
+
+    // Honeypot check
+    const hp = document.getElementById("company_fax");
+    if (hp && hp.value.trim() !== "") return;
+
+    // Session rate limit
+    if (sessionSubmits >= MAX_SESSION_SUBMITS) {
+      showAlert("Submission limit reached for this browser session. Please manage existing requests.", true);
+      return;
+    }
+
+    if (!bookingForm.reportValidity()) return;
+
+    const formData = Object.fromEntries(new FormData(bookingForm).entries());
+    const phoneDigits = sanitize(formData.mobileNumber);
+
+    if (!/^[6-9][0-9]{9}$/.test(phoneDigits)) {
+      showAlert("Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.", true);
+      return;
+    }
+
+    submitBookingBtn.disabled = true;
+    submitBookingBtn.textContent = "Generating Booking ID...";
+
+    const randomDigits = Math.floor(1000 + Math.random() * 9000);
+    const refId = `VC-${new Date().getFullYear()}-${randomDigits}`;
+
+    const bookingRecord = {
+      refId,
+      fullName: sanitize(formData.fullName),
+      mobileNumber: "+91 " + phoneDigits,
+      vehicleCategory: sanitize(formData.vehicleCategory),
+      brandModel: sanitize(formData.brandModel),
+      preferredDate: sanitize(formData.preferredDate),
+      timeSlot: sanitize(formData.timeSlot),
+      serviceAddress: sanitize(formData.serviceAddress),
+      issueNotes: sanitize(formData.issueNotes) || "Routine doorstep EV checkup",
+      createdAt: new Date().toISOString()
+    };
+
+    setTimeout(() => {
+      try {
+        const list = loadRequests();
+        list.unshift(bookingRecord);
+        persistRequests(list.slice(0, 30));
+        sessionSubmits += 1;
+
+        bookingForm.reset();
+        if (dateInput) dateInput.min = todayISO;
+
+        document.getElementById("generatedRefId").textContent = bookingRecord.refId;
+        document.getElementById("confirmDetailsBox").innerHTML = `
+          <div><strong>Vehicle:</strong> ${bookingRecord.vehicleCategory} — ${bookingRecord.brandModel}</div>
+          <div><strong>Slot:</strong> ${bookingRecord.preferredDate} · ${bookingRecord.timeSlot}</div>
+          <div><strong>Location:</strong> ${bookingRecord.serviceAddress}</div>
+          <div><strong>Contact:</strong> ${bookingRecord.fullName} (${bookingRecord.mobileNumber})</div>
+        `;
+
+        openModal("confirmModal");
+      } catch (_) {
+        showAlert("Browser storage is unavailable. Please enable local storage to test demo bookings.", true);
+      } finally {
+        submitBookingBtn.disabled = false;
+        submitBookingBtn.textContent = "Confirm Service Request";
+      }
+    }, 240);
+  });
+})();
+</script>
+</body>
+</html>
